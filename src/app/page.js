@@ -107,7 +107,7 @@ const Portfolio = () => {
                 <motion.div variants={fadeInUp} className="inline-block px-3 py-1 mb-6 border border-[#3B82F6]/30 rounded-full bg-[#3B82F6]/5">
                   <span className="text-[#3B82F6] font-bold tracking-widest uppercase text-[10px]">Data Analyst building toward Data Engineering</span>
                 </motion.div>
-                <motion.h1 variants={fadeInUp} className="text-6xl md:text-8xl font-black mb-8 text-white leading-[0.9] tracking-tight">
+                <motion.h1 variants={fadeInUp} className="text-5xl sm:text-6xl md:text-8xl font-black mb-8 text-white leading-[0.9] tracking-tight">
                   Abhinav <br /><span className="text-[#3B82F6]">Shandilya</span>
                 </motion.h1>
                 <motion.p variants={fadeInUp} className="text-lg text-gray-400 mb-10 max-w-xl leading-relaxed">
@@ -225,7 +225,7 @@ const Portfolio = () => {
               <p className="text-gray-400 font-medium">Direct applications of analytical logic.</p>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 gap-16">
+            <div className="grid md:grid-cols-2 gap-10 sm:gap-16">
               {portfolioData.projects.map((proj, i) => (
                 <motion.div key={i} variants={fadeInUp} className="h-full">
                   <ProjectCard project={proj} />

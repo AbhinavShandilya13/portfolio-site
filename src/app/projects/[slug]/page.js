@@ -1,7 +1,7 @@
 import React from 'react';
 import { portfolioData } from '../../../lib/data';
 import Link from 'next/link';
-import { ArrowLeft, Github, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Github, ExternalLink, Terminal, Briefcase, Database, Trophy } from 'lucide-react';
 
 export default async function ProjectPage({ params }) {
   const { slug } = await params;
@@ -58,7 +58,8 @@ export default async function ProjectPage({ params }) {
           </div>
         </div>
 
-        <div className="rounded-3xl overflow-hidden border border-gray-800 shadow-2xl mb-16 bg-[#111827]">
+        {/* Hero Image */}
+        <div className="rounded-3xl overflow-hidden border border-gray-800 shadow-2xl mb-20 bg-[#111827]">
           <img 
             src={project.image} 
             alt={project.title} 
@@ -66,25 +67,84 @@ export default async function ProjectPage({ params }) {
           />
         </div>
 
-        <div className="grid md:grid-cols-3 gap-12">
-          <div className="md:col-span-2">
-            <h2 className="text-2xl font-black text-white mb-6 tracking-tight">Project Overview</h2>
-            <p className="text-gray-400 leading-relaxed font-medium text-lg whitespace-pre-wrap">
-              {project.detailedDesc}
-            </p>
-          </div>
+        {/* Stakeholder Report Sections */}
+        <div className="space-y-20">
           
-          <div>
-            <h2 className="text-2xl font-black text-white mb-6 tracking-tight">Key Features</h2>
-            <ul className="space-y-4">
-              {project.features.map((feature, i) => (
-                <li key={i} className="flex items-start gap-3 text-gray-400 font-medium">
-                  <CheckCircle2 size={20} className="text-[#3B82F6] shrink-0 mt-0.5" />
-                  <span>{feature}</span>
-                </li>
+          {/* Business Objective */}
+          <section>
+            <h2 className="text-3xl font-black text-white mb-6 flex items-center gap-3">
+              <Briefcase className="text-[#3B82F6]" size={32} /> 
+              Business Objective
+            </h2>
+            <div className="bg-[#111827] p-8 rounded-3xl border border-gray-800 shadow-xl">
+              <p className="text-gray-300 leading-relaxed font-medium text-lg">
+                {project.report?.desc || project.detailedDesc}
+              </p>
+            </div>
+          </section>
+
+          {/* Tech Stack */}
+          <section>
+            <h2 className="text-3xl font-black text-white mb-6 flex items-center gap-3">
+              <Database className="text-[#3B82F6]" size={32} /> 
+              Tech & Skills
+            </h2>
+            <div className="flex flex-wrap gap-4">
+              {(project.report?.tech || project.tags).map((tech, i) => (
+                <span key={i} className="px-6 py-3 bg-[#3B82F6]/10 border border-[#3B82F6]/30 text-[#3B82F6] font-bold rounded-xl text-lg shadow-lg">
+                  {tech}
+                </span>
               ))}
-            </ul>
-          </div>
+            </div>
+          </section>
+
+          {/* Code & Architecture (Temporarily Disabled) */}
+          {false && (
+            <section>
+              <h2 className="text-3xl font-black text-white mb-6 flex items-center gap-3">
+                <Terminal className="text-[#3B82F6]" size={32} /> 
+                Engineering & Code
+              </h2>
+              <div className="bg-[#111827] p-8 rounded-3xl border border-gray-800 shadow-xl">
+                <p className="text-gray-300 leading-relaxed font-medium text-lg mb-10">
+                  {project.report?.code || "Code implementation details."}
+                </p>
+                
+                {project.report?.schemaImage && (
+                  <div className="mb-10">
+                    <h3 className="text-xl font-bold text-white mb-4 tracking-tight">Architecture Schema</h3>
+                    <div className="rounded-2xl overflow-hidden border border-gray-700 shadow-2xl">
+                      <img src={project.report.schemaImage} alt="Schema Diagram" className="w-full h-auto" />
+                    </div>
+                  </div>
+                )}
+                
+                {project.report?.relationshipImage && (
+                  <div>
+                    <h3 className="text-xl font-bold text-white mb-4 tracking-tight">Entity Relationships</h3>
+                    <div className="rounded-2xl overflow-hidden border border-gray-700 shadow-2xl">
+                      <img src={project.report.relationshipImage} alt="Entity Relationship Diagram" className="w-full h-auto" />
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* Results */}
+          <section>
+            <h2 className="text-3xl font-black text-white mb-6 flex items-center gap-3">
+              <Trophy className="text-[#3B82F6]" size={32} /> 
+              Results & Impact
+            </h2>
+            <div className="bg-gradient-to-br from-[#3B82F6]/20 to-[#111827] p-8 md:p-10 rounded-3xl border border-[#3B82F6]/30 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#3B82F6]/10 blur-[80px] rounded-full translate-x-1/2 -translate-y-1/2" />
+              <p className="text-white leading-relaxed font-bold text-xl relative z-10">
+                {project.report?.result || "Final business results and impact."}
+              </p>
+            </div>
+          </section>
+
         </div>
       </main>
       
